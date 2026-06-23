@@ -1,0 +1,52 @@
+.chapters-desktop-swiper {
+  overflow: visible;
+  padding-bottom: 4.5rem;
+}
+
+.chapters-desktop-swiper .swiper-wrapper {
+  align-items: flex-end;
+}
+
+.chapters-desktop-swiper .swiper-scrollbar {
+  left: 2.5rem !important;
+  right: 2.5rem !important;
+  bottom: 2.75rem !important;
+  width: auto !important;
+  height: 0.85rem !important;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.chapters-desktop-swiper .swiper-scrollbar-drag {
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.chapters-mobile-swiper {
+  overflow: visible;
+  padding-top: 0.35rem;
+  padding-bottom: 2.2rem;
+}
+
+.chapters-mobile-swiper .swiper-wrapper {
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.chapters-mobile-swiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+.chapters-mobile-swiper .swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+}
+
+.chapters-mobile-swiper .swiper-pagination-bullet-active {
+  background: rgb(249 168 212);
+}

@@ -5,9 +5,15 @@ type ModalProps = {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
+  className?: string;
 };
 
-export default function Modal({ open, onClose, children }: ModalProps) {
+export default function Modal({
+  open,
+  onClose,
+  children,
+  className,
+}: ModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -37,14 +43,14 @@ export default function Modal({ open, onClose, children }: ModalProps) {
       {/* Card (stopPropagation p/ não fechar ao clicar dentro) */}
       <div
         onMouseDown={(e) => e.stopPropagation()}
-        className="relative w-[min(30vw,720px)] mx-auto rounded-lg p-6 sm:p-8
+        className={`relative w-[min(30vw,720px)] mx-auto rounded-lg p-6 sm:p-8
              bg-black/80 backdrop-blur-xl
              shadow-[0_20px_60px_rgba(0,0,0,.45)]
-             animate-in fade-in zoom-in duration-200"
+             animate-in fade-in zoom-in duration-200 ${className || ""}`}
       >
         {children}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

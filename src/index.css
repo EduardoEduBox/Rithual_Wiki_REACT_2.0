@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import "./shared/services/fonts/fonts.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -25,14 +26,26 @@
   /* Debug all descendants without shifting layout */
   .debug,
   .debug * {
-    outline: 1px solid rgba(255, 0, 0, 0.3);
+    outline: 1px solid rgba(255, 0, 0, 0.1);
     outline-offset: -1px;
   }
 }
 
 @theme {
+  --background: #1c1c1c;
+
+  /* Rithual themed pink */
   --color-special-dark-pink: #bb5387;
   --color-special-light-pink: #fbcfe8;
+
+  /* Character colors */
+  --singer-glow: rgba(0, 255, 255, 0.5);
+  --aika-glow: rgba(255, 0, 255, 0.5);
+  --san-glow: rgba(255, 165, 0, 0.5);
+  --madger-glow: rgba(0, 255, 0, 0.5);
+
+  /* text size */
+  --text-10xl: 9rem;
 }
 
 @theme inline {
@@ -145,5 +158,31 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+}
+
+.text-shadow-pink-glow {
+  text-shadow:
+    2px 0 rgb(255, 223, 239),
+    -2px 0 rgb(255, 223, 239),
+    0 2px rgb(255, 223, 239),
+    0 -2px rgb(255, 223, 239),
+    1px 1px rgb(255, 223, 239),
+    -1px -1px rgb(255, 223, 239),
+    1px -1px,
+    -1px 1px rgb(255, 223, 239);
+}
+
+@media (max-width: 768px) {
+  .text-shadow-pink-glow {
+    text-shadow:
+      1px 0 rgb(255, 223, 239),
+      0px 0 rgb(255, 223, 239),
+      0 0px rgb(255, 223, 239),
+      0 -1px rgb(255, 223, 239),
+      1px 0px rgb(255, 223, 239),
+      0px 0px rgb(255, 223, 239),
+      -1px -1px #fff,
+      -1px 1px rgb(255, 223, 239);
   }
 }

@@ -1,12 +1,24 @@
+import BottomText from "./layout/BottomText";
+import Chapters from "./layout/Chapters/Chapters";
+import Characters from "./layout/Characters/Characters";
+import FanArts from "./layout/FanArts/FanArts";
+import Introduction from "./layout/Introduction/Introduction";
 import NavBar from "./layout/NavBar/NavBar";
-import { useTranslation } from "react-i18next";
+import Loading from "./Loading";
+import Seo from "./shared/components/Seo";
 
 function App() {
-  const { t } = useTranslation();
-
   return (
     <>
+      <Seo />
+      <Loading />
       <NavBar />
+      <Introduction />
+      <Characters />
+      <Chapters />
+      <FanArts />
+
+      <BottomText />
     </>
   );
 }

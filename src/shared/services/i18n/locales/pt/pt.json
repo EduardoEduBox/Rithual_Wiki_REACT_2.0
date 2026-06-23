@@ -3,8 +3,113 @@
   "characters": "Personagens",
   "chapters": "Capítulos",
   "readNow": "Leia Agora",
+  "openMobileMenuTooltip": "Abrir menu de navegação",
+  "closeMobileMenuTooltip": "Fechar menu de navegação",
 
-  "readerTitle": "Rithual Reader em produção!",
+  "readerTitle": "Rithual Reader em desenvolvimento!",
   "readerText": "Estamos desenvolvendo o leitor do Rithual para que você possa ter a melhor experiência lendo esse mangá. Enquanto ele não está pronto, você pode ler no Tapas.io.",
-  "readerLinkText": "https://tapas.io/series/Rithual_manga/info"
+  "readerLinkText": "https://tapas.io/series/Rithual_manga/info",
+
+  "welcomeTitle": "Bem vindos ao",
+  "loadingText": "Carregando...",
+  "renderingText": "Renderizando universo Rithual...",
+  "readyText": "Quase pronto...",
+  "loadingWelcomeText": "Bem-vindo ao",
+  "welcomeMainText": "(૨¡Ƭષαℓ é um mangá brasileiro sobre um mundo que presencia conflitos sangrentos entre humanos e demônios que disputam influência sobre a sociedade. Nesta história, você irá acompanhar a vida de <singer>Singer</singer>, um garoto tímido e bastante sorridente que está descobrindo o mundo pela primeira vez ao lado de seus amigos <aika>Aika</aika>, <san>San</san> e <madger>Madger</madger>.",
+  "welcomeUniverse": "conheça mais este universo!",
+  "welcomeButton": "Capítulos",
+
+  "seo": {
+    "title": "(૨¡Ƭષαℓ Wiki",
+    "description": "Explore o universo de (૨¡Ƭષαℓ, um mangá brasileiro sobre conflitos sangrentos entre humanos e demônios, boa sorte!",
+    "keywords": "Rithual, (૨¡Ƭષαℓ, mangá brasileiro, ação e fantasia, capítulos, personagens, fanarts, leitor manga, manga reader, anime",
+    "imageAlt": "Preview de compartilhamento do (૨¡Ƭષαℓ Wiki"
+  },
+
+  "parasiteTitle": "Eu vejo você",
+  "parasiteDescription": "\"E aquelas miseraveis almas foram tragadas por um designio divino. oh Deus... consumidas por uma vontade tao absoluta que nem os ceus ousaram contesta-la. E quando as correntes que aprisionavam aqueles condenados enfim se romperam, nao houve jubilo, nem lagrimas - apenas o silencio. E assim, libertos de sua carne, de seus pecados e de seu destino, eles partiram.\"",
+  "parasiteButton": "Libertar-se",
+
+  "chapterSection": {
+    "title": "Capítulos",
+    "emptyState": "Nenhum capítulo disponível neste idioma ainda.",
+    "closeDetailsAria": "Fechar detalhes do capítulo",
+    "chapters": [
+      {
+        "id": 0,
+        "title": "Capítulo - 0: Invasão",
+        "shortTitle": "Invasão",
+        "cover": "/layout/chapters/0/prePagina.png",
+        "description": "A carnificina assola o vilarejo enquanto um demônio mata impiedosamente. Um garoto se confronta com o assassino e uma lança revela seu verdadeiro poder.",
+        "url": "https://tapas.io/episode/2307820"
+      },
+      {
+        "id": 1,
+        "title": "Capítulo - 1: Padaria",
+        "shortTitle": "Padaria",
+        "cover": "/layout/chapters/1/prePagina.png",
+        "description": "Singer sai de casa e vai à padaria em Belgadina. Novidades sobre sua matrícula escolar deixam-no ansioso. O que o futuro reserva para ele após essa compra significativa?",
+        "url": "https://tapas.io/episode/2478257"
+      },
+      {
+        "id": 2,
+        "title": "Capítulo - 2: Pai e irmão",
+        "shortTitle": "Pai e irmão",
+        "cover": "/layout/chapters/2/prePagina.png",
+        "description": "Singer reflete sobre a matrícula escolar e suas expectativas de liberdade. Em casa, encontra seus familiares e descansa. O que o aguarda no tão esperado primeiro dia de aula?",
+        "url": "https://tapas.io/episode/2571907"
+      },
+      {
+        "id": 3,
+        "title": "Capítulo - 3: Paisagem",
+        "shortTitle": "Paisagem",
+        "cover": "/layout/chapters/3/prePagina.png",
+        "description": "Singer está ansioso para o primeiro dia de aula. Seu irmão o acompanha e novas experiências o cercam. Chegando à escola, Singer está repleto de expectativas. O que o aguarda nesse novo ambiente?",
+        "url": "https://tapas.io/episode/2689791"
+      },
+      {
+        "id": 4,
+        "title": "Capítulo - 4: Escola",
+        "shortTitle": "Escola",
+        "cover": "/layout/chapters/4/prePagina.png",
+        "description": "Singer, maravilhado com a escola, adentra seus corredores. Enquanto isso, seu irmão deixa a escola, encontra seus parceiros e seguem em frente. A pergunta paira: estão realmente prontos? Armas são preparadas.",
+        "url": "https://tapas.io/episode/2846137"
+      },
+      {
+        "id": 5,
+        "title": "Capítulo - 5: Hatsúi",
+        "shortTitle": "Hatsúi",
+        "cover": "/layout/chapters/5/prePagina.png",
+        "description": "No seu primeiro dia de aula, Singer conhece Hatsúi, um garoto alegre e bastante animado. Juntos, eles exploram a escola e conhecem novas pessas, porém, algo os obervava de longe.",
+        "url": "https://tapas.io/episode/3228757"
+      }
+    ]
+  },
+
+  "charactersSection": {
+    "title": "Personagens",
+    "openDetailsAria": "Abrir detalhes de {{name}}",
+    "closeDetailsAria": "Fechar detalhes do personagem",
+    "ageLabel": "Idade",
+    "noRecords": "Ainda sem registros...",
+    "profileAltSuffix": "perfil",
+    "characters": {
+      "singer": {
+        "description": "um jovem aventureiro que nasceu no vilarejo Uxclavasa e sonha em conhecer o mundo e as maravilhas do reino de Belgadina e Ázuma!"
+      },
+      "madger": {
+        "description": "Artista marcial nascido na vila Yasáshi, após uma batalha curta e sangrenta, Madger perdeu pessoas preciosas quando ainda era criança. Agora, ele busca honrar aqueles que lutaram por ele em sua antiga vila!"
+      },
+      "malanus": {
+        "description": "Irmão mais velho de Singer, Málanus busca se tornar um dos líderes da resistência, para assim encontrar o misterioso demônio de visor que lhe causou tanta dor."
+      },
+      "kaononai": {
+        "description": "Conhecido como \"O sem rosto\", Kaononai é um caçador de recompensas que busca, em troca de dinheiro, pessoas que fizeram coisas terríveis. Suas motivações ainda são um mistério, e sua real existência é questionada por muitos, que acreditam que ele seja apenas uma lenda criada para assustar crianças."
+      }
+    }
+  },
+
+  "bottomText": "mangá criado por",
+
+  "stillInDevelopment": "Esta seção ainda está em desenvolvimento, volte em breve para verificar as atualizações!"
 }

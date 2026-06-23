@@ -1,72 +1,135 @@
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Button } from "../../shared/components/ui/button";
 import Modal from "../../shared/utils/Modal";
 import { useTranslation } from "react-i18next";
 
 export function ReaderModal({
   open,
   onClose,
-  imageSrc = "/bg/modal/singerBg.png",
 }: {
   open: boolean;
   onClose: () => void;
-  imageSrc?: string;
 }) {
   const { t } = useTranslation();
+  const [isClosing, setIsClosing] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setIsClosing(false);
+    }
+  }, [open]);
+
+  const handleCloseWithAnimation = () => {
+    setIsClosing(true);
+    window.setTimeout(() => {
+      onClose();
+      setIsClosing(false);
+    }, 220);
+  };
+  const previewImages = [
+    "/layout/navBar/readerPreview/preview1.png",
+    "/layout/navBar/readerPreview/preview2.png",
+    "/layout/navBar/readerPreview/preview3.png",
+    "/layout/navBar/readerPreview/preview4.png",
+  ];
+
+  const floatingCards = [
+    {
+      src: previewImages[0],
+      alt: "Reader preview 1",
+      wrapperClass:
+        "absolute left-0 top-4 z-20 -rotate-8 transition-transform duration-300 hover:-translate-y-1 hover:-rotate-12 md:-left-8 md:top-2 md:-rotate-12 md:hover:-rotate-16",
+      frameClass: "w-22 sm:w-28",
+    },
+    {
+      src: previewImages[1],
+      alt: "Reader preview 2",
+      wrapperClass:
+        "absolute left-[23%] -top-1 z-30 -rotate-4 transition-transform duration-300 hover:-translate-y-1 hover:-rotate-8 md:left-[20%] md:-top-8 md:-rotate-6 md:hover:-rotate-10",
+      frameClass: "w-24 sm:w-30",
+    },
+    {
+      src: previewImages[2],
+      alt: "Reader preview 3",
+      wrapperClass:
+        "absolute right-[23%] -top-1 z-30 rotate-4 transition-transform duration-300 hover:-translate-y-1 hover:rotate-8 md:right-[20%] md:-top-8 md:rotate-6 md:hover:rotate-10",
+      frameClass: "w-24 sm:w-30",
+    },
+    {
+      src: previewImages[3],
+      alt: "Reader preview 4",
+      wrapperClass:
+        "absolute right-0 top-4 z-20 rotate-8 transition-transform duration-300 hover:-translate-y-1 hover:rotate-12 md:-right-8 md:top-2 md:rotate-12 md:hover:rotate-16",
+      frameClass: "w-22 sm:w-28",
+    },
+  ];
 
   return (
-    <Modal open={open} onClose={onClose}>
-      {/* Avatar circular com aro pink e leve brilho */}
-      <div className="flex w-full justify-center -mt-4 mb-6">
-        <div className="relative">
-          <div className="w-full from-zinc-800 to-zinc-900 p-[3px]">
-            <div className="relative h-full w-full bg-zinc-900/60 backdrop-blur overflow-hidden">
-              <img
-                src={imageSrc}
-                alt="Preview"
-                className="block h-full w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_45%,rgba(0,0,0,0.8)_75%,rgba(0,0,0,1)_100%)]" />
+    <Modal
+      open={open}
+      onClose={onClose}
+      className="w-[94vw]! max-w-[94vw]! rounded-3xl p-4! pt-5! md:w-[min(30vw,720px)]! md:max-w-none rounded-t-[50rem] md:rounded-b-lg md:p-6! md:pt-8!"
+    >
+      <motion.div
+        initial={{ opacity: 1, y: 0, scale: 1 }}
+        animate={
+          isClosing
+            ? { opacity: 0, y: 8, scale: 0.98 }
+            : { opacity: 1, y: 0, scale: 1 }
+        }
+        transition={{ duration: 0.22, ease: "easeOut" }}
+      >
+        <div className="relative -mt-2 mb-8 h-52 w-full overflow-visible sm:h-60">
+          {floatingCards.map((card) => (
+            <div key={card.src} className={card.wrapperClass}>
+              <div
+                className={`${card.frameClass} overflow-hidden rounded-md shadow-[0_16px_36px_rgba(0,0,0,2.5)]`}
+              >
+                <img
+                  src={card.src}
+                  alt={card.alt}
+                  className="h-full w-full object-contain"
+                />
+              </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
 
-      {/* Título + texto (frosted card já dá o vidro) */}
-      <div className="space-y-3 text-center px-1 sm:px-2">
-        <h2 className="text-2xl sm:text-3xl font-semibold text-special-light-pink drop-shadow">
-          {t("readerTitle")}
-        </h2>
+        {/* Título + texto */}
+        <div className="space-y-3 px-1 text-center sm:px-2">
+          <h2 className="text-2xl font-semibold text-special-light-pink drop-shadow md:text-3xl">
+            {t("readerTitle")}
+          </h2>
 
-        <p className="text-base sm:text-lg text-white/90 leading-relaxed">
-          {t("readerText")}
-        </p>
-      </div>
+          <p className="text-base leading-relaxed text-white/90 sm:text-lg">
+            {t("readerText")}
+          </p>
+        </div>
 
-      {/* Ações centralizadas */}
-      <div className="mt-7 flex items-center justify-center gap-3">
-        <a
-          href={t("readerLinkText")}
-          target="_blank"
-          rel="noreferrer"
-          className="px-5 py-2.5 rounded-lg
-                     bg-special-dark-pink/90 hover:bg-special-dark-pink
-                     text-neutral-50 font-medium
-                     ring-1 ring-white/10 shadow-sm
-                     transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-special-light-pink/70"
-        >
-          Tapas.io
-        </a>
+        {/* Ações centralizadas */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 md:mt-7 md:gap-3">
+          <Button size={"lg"}>
+            <a
+              href={t("readerLinkText")}
+              target="_blank"
+              rel="noreferrer"
+              className="h-full w-full"
+            >
+              Tapas.io
+            </a>
+          </Button>
 
-        <button
-          onClick={onClose}
-          className="px-5 py-2.5 rounded-lg
-                     bg-white/10 hover:bg-white/15
-                     text-white/90 font-medium
-                     ring-1 ring-white/15 shadow-sm
-                     transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-        >
-          Ok
-        </button>
-      </div>
+          <Button
+            onClick={handleCloseWithAnimation}
+            variant={"secondary"}
+            className="bg-zinc-800 text-white"
+            size={"lg"}
+          >
+            Ok
+          </Button>
+        </div>
+      </motion.div>
     </Modal>
   );
 }

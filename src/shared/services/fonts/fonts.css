@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Dialeto Ancestral";
+  src:
+    url("./DialetoAncestral-Regular.ttf") format("truetype"),
+    url("./DialetoAncestral-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-dialeto-ancestral {
+  font-family: "Dialeto Ancestral", "Outfit", system-ui, sans-serif;
+}

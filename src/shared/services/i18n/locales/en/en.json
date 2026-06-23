@@ -3,8 +3,112 @@
   "characters": "Characters",
   "chapters": "Chapters",
   "readNow": "Read Now",
+  "openMobileMenuTooltip": "Open navigation menu",
+  "closeMobileMenuTooltip": "Close navigation menu",
 
-  "readerTitle": "Rithual Reader in production!",
+  "readerTitle": "Rithual Reader in development!",
   "readerText": "We are developing the Rithual Reader platform so you can have the best experience reading this manga. While it's not ready, you can read it on Tapas.io.",
-  "readerLinkText": "https://tapas.io/series/-Rithual-manga-en/info"
+  "readerLinkText": "https://tapas.io/series/-Rithual-manga-en/info",
+
+  "welcomeTitle": "Welcome to",
+  "loadingText": "Loading...",
+  "renderingText": "Rendering the Rithual universe...",
+  "readyText": "Almost ready...",
+  "loadingWelcomeText": "Welcome to",
+  "welcomeMainText": "(૨¡Ƭષαℓ is a Brazilian manga about a world that witnesses bloody conflicts between humans and demons fighting for influence over society. In this story, you will follow the life of <singer>Singer</singer>, a shy and very cheerful boy who is discovering the world for the first time alongside his friends <aika>Aika</aika>, <san>San</san>, and <madger>Madger</madger>.",
+  "welcomeUniverse": "discover more of this universe!",
+  "welcomeButton": "Chapters",
+
+  "seo": {
+    "title": "(૨¡Ƭષαℓ Wiki",
+    "description": "Explore the universe of (૨¡Ƭષαℓ, a Brazilian manga about bloody conflicts between humans and demons, good luck!",
+    "keywords": "Rithual, (૨¡Ƭષαℓ, brazilian manga, action fantasy, chapters, characters, fanarts, manga reader, anime",
+    "imageAlt": "Share preview for the (૨¡Ƭષαℓ Wiki"
+  },
+
+  "parasiteTitle": "I see you",
+  "parasiteDescription": "\"And those miserable souls were swallowed by a divine design. O God... consumed by a will so absolute that not even the heavens dared challenge it. And when the chains that bound those condemned ones were finally broken, there was no jubilation, no tears - only silence. And so, freed from their flesh, their sins, and their destiny, they departed.\"",
+  "parasiteButton": "Break free",
+
+  "chapterSection": {
+    "title": "Chapters",
+    "emptyState": "No chapters are available in this language yet.",
+    "closeDetailsAria": "Close chapter details",
+    "chapters": [
+      {
+        "id": 0,
+        "title": "Chapter - 0: Invasion",
+        "shortTitle": "Invasion",
+        "cover": "/layout/chapters/0/prePaginaEN.png",
+        "description": "Carnage ravages the village as a demon kills mercilessly. A boy confronts the killer and a spear reveals its true power.",
+        "url": "https://tapas.io/episode/2733466"
+      },
+      {
+        "id": 1,
+        "title": "Chapter - 1: Bakery",
+        "shortTitle": "Bakery",
+        "cover": "/layout/chapters/1/prePaginaEN.png",
+        "description": "Singer leaves home and goes to the bakery in Belgadina. News about his school enrollment makes him anxious. What does the future hold after this significant purchase?",
+        "url": "https://tapas.io/episode/3159389"
+      },
+      {
+        "id": 2,
+        "title": "Chapter - 2",
+        "shortTitle": "Chapter 2",
+        "cover": "/layout/chapters/2/prePaginaEN.png",
+        "description": "English release coming soon.",
+        "url": "#"
+      },
+      {
+        "id": 3,
+        "title": "Chapter - 3",
+        "shortTitle": "Chapter 3",
+        "cover": "/layout/chapters/3/prePaginaEN.png",
+        "description": "English release coming soon.",
+        "url": "#"
+      },
+      {
+        "id": 4,
+        "title": "Chapter - 4",
+        "shortTitle": "Chapter 4",
+        "cover": "/layout/chapters/4/prePaginaEN.png",
+        "description": "English release coming soon.",
+        "url": "#"
+      },
+      {
+        "id": 5,
+        "title": "Chapter - 5",
+        "shortTitle": "Chapter 5",
+        "cover": "/layout/chapters/5/prePaginaEN.png",
+        "description": "English release coming soon.",
+        "url": "#"
+      }
+    ]
+  },
+
+  "charactersSection": {
+    "title": "Characters",
+    "openDetailsAria": "Open details for {{name}}",
+    "closeDetailsAria": "Close character details",
+    "ageLabel": "Age",
+    "noRecords": "No records yet...",
+    "profileAltSuffix": "profile",
+    "characters": {
+      "singer": {
+        "description": "a young adventurer born in the village of Uxclavasa who dreams of exploring the world and the wonders of the kingdom of Belgadina and Ázuma!"
+      },
+      "madger": {
+        "description": "A martial artist born in Yasáshi village. After a short and bloody battle, Madger lost precious people while still a child. Now, he seeks to honor those who fought for him in his old village!"
+      },
+      "malanus": {
+        "description": "Singer's older brother, Málanus seeks to become one of the resistance leaders so he can find the mysterious visor demon who caused him so much pain."
+      },
+      "kaononai": {
+        "description": "Known as \"The faceless one\", Kaononai is a bounty hunter who tracks down, for money, people who have done terrible things. His motives are still a mystery, and his real existence is questioned by many, who believe he is just a legend created to scare children."
+      }
+    }
+  },
+  "bottomText": "manga created by",
+
+  "stillInDevelopment": "This section is still in development, come back soon to check for updates!"
 }

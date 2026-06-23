@@ -32,8 +32,8 @@ export default function NavBar() {
           <div className="md:flex hidden gap-8 items-center text-lg ml-auto">
             {[
               { key: "home", href: "#home" },
-              { key: "characters", href: "#characterSection" },
-              { key: "chapters", href: "#chapterSection" },
+              { key: "characters", href: "#character-section" },
+              { key: "chapters", href: "#chapter-section" },
               { key: "readNow", onClick: () => readerInProduction() },
             ].map((item) =>
               "href" in item ? (
@@ -55,7 +55,7 @@ export default function NavBar() {
                   {t(item.key)}
                   <div className="absolute bottom-0 left-0 w-0 h-1 transition-all duration-300 ease-in-out bg-white rounded-full opacity-70 group-hover:w-full"></div>
                 </button>
-              )
+              ),
             )}
           </div>
           <div className="ml-6 hidden md:block">
@@ -64,7 +64,7 @@ export default function NavBar() {
           {/* ----------------- */}
 
           <div className="md:hidden">
-            <MobileNav />
+            <MobileNav onReadNowClick={readerInProduction} />
           </div>
         </div>
 

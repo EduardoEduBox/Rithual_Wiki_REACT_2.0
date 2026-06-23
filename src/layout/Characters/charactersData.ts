@@ -1,0 +1,73 @@
+import type { TFunction } from "i18next";
+import type { Character } from "./types";
+
+export function getCharactersData(t: TFunction): Character[] {
+  return [
+    {
+      id: "singer",
+      hasAppeared: true,
+      name: "Singer Faksumi",
+      withTextPath: "/layout/characterSection/withText/Singer.png",
+      withoutTextPath: "/layout/characterSection/noText/Singer.png",
+      profilePath: "/layout/characterSection/profile/Singer.png",
+      description: t("charactersSection.characters.singer.description"),
+      age: 17,
+      colorTheme: "#bcecff",
+    },
+    {
+      id: "aika",
+      hasAppeared: false,
+      name: "Aika'nu Zumiki",
+      withTextPath: "/layout/characterSection/withText/Aika.png",
+      withoutTextPath: "/layout/characterSection/noText/Aika.png",
+      profilePath: "/layout/characterSection/profile/Aika.png",
+      description: null,
+      age: null,
+      colorTheme: "#ffd4ea",
+    },
+    {
+      id: "madger",
+      hasAppeared: true,
+      name: "Madger Yasáshi",
+      withTextPath: "/layout/characterSection/withText/Madger.png",
+      withoutTextPath: "/layout/characterSection/noText/Madger.png",
+      profilePath: "/layout/characterSection/profile/Madger.png",
+      description: t("charactersSection.characters.madger.description"),
+      age: 17,
+      colorTheme: "#c4ffb8",
+    },
+    {
+      id: "san",
+      hasAppeared: false,
+      name: "San Majutsu-shi",
+      withTextPath: "/layout/characterSection/withText/San.png",
+      withoutTextPath: "/layout/characterSection/noText/San.png",
+      profilePath: "/layout/characterSection/profile/San.png",
+      description: null,
+      age: null,
+      colorTheme: "#ffd598",
+    },
+    {
+      id: "málanus",
+      hasAppeared: true,
+      name: "Málanus Faksumi",
+      withTextPath: "/layout/characterSection/withText/Málanus.png",
+      withoutTextPath: "/layout/characterSection/noText/Málanus.png",
+      profilePath: "/layout/characterSection/profile/Málanus.png",
+      description: t("charactersSection.characters.malanus.description"),
+      age: 25,
+      colorTheme: "#ffa8a8",
+    },
+    {
+      id: "kaononai",
+      hasAppeared: true,
+      name: "Kaononai",
+      withTextPath: "/layout/characterSection/withText/Kaononai.png",
+      withoutTextPath: "/layout/characterSection/noText/Kaononai.png",
+      profilePath: "/layout/characterSection/profile/Kaononai.png",
+      description: t("charactersSection.characters.kaononai.description"),
+      age: null,
+      colorTheme: "#ffe48f",
+    },
+  ];
+}

@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { languagesType } from "../../shared/types/languagesType";
+import { cn } from "../../lib/utils";
 
-export default function LanguageSwitcher() {
+type LanguageSwitcherProps = {
+  className?: string;
+};
+
+export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const { i18n } = useTranslation();
 
   const languages = {
     en: {
-      icon: "src/shared/services/i18n/locales/en/usIcon.png",
+      icon: "/icons/languages/usIcon.png",
       label: "English",
     },
     pt: {
-      icon: "src/shared/services/i18n/locales/pt/brazilIcon.png",
+      icon: "/icons/languages/brazilIcon.png",
       label: "Português",
     },
   };
 
   const [current, setCurrent] = useState(
-    (i18n.resolvedLanguage || i18n.language || "pt").split("-")[0]
+    (i18n.resolvedLanguage || i18n.language || "pt").split("-")[0],
   );
 
   useEffect(() => {
@@ -35,7 +40,12 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className="flex py-2 px-6 bg-pink-800/80 rounded-full gap-4">
+    <div
+      className={cn(
+        "flex py-2 px-6 bg-pink-800/80 rounded-full gap-4",
+        className,
+      )}
+    >
       {Object.entries(languages).map(([code, { icon, label }]) => (
         <button
           key={code}
