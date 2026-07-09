@@ -10,6 +10,7 @@ type CharacterCarouselProps = {
   initialIndex: number;
   onActiveIndexChange: (index: number) => void;
   onSelect: (index: number) => void;
+  onPreview: (index: number) => Promise<unknown> | void;
 };
 
 export default function CharacterCarousel({
@@ -17,6 +18,7 @@ export default function CharacterCarousel({
   initialIndex,
   onActiveIndexChange,
   onSelect,
+  onPreview,
 }: CharacterCarouselProps) {
   const { t } = useTranslation();
 
@@ -28,7 +30,10 @@ export default function CharacterCarousel({
         slidesPerView={1}
         loop
         initialSlide={initialIndex}
-        onSlideChange={(swiper) => onActiveIndexChange(swiper.realIndex)}
+        onSlideChange={(swiper) => {
+          onActiveIndexChange(swiper.realIndex);
+          void onPreview(swiper.realIndex);
+        }}
         className="character-swiper h-full min-h-[62svh] w-full"
       >
         {characters.map((character, index) => (
@@ -40,6 +45,15 @@ export default function CharacterCarousel({
               <button
                 type="button"
                 onClick={() => onSelect(index)}
+                onTouchStart={() => {
+                  void onPreview(index);
+                }}
+                onMouseEnter={() => {
+                  void onPreview(index);
+                }}
+                onFocus={() => {
+                  void onPreview(index);
+                }}
                 className="w-full h-full flex items-center justify-center"
                 aria-label={t("charactersSection.openDetailsAria", {
                   name: character.name,

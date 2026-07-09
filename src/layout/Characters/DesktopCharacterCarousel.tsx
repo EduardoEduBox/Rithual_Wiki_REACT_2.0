@@ -9,6 +9,7 @@ import type { Character } from "./types";
 type DesktopCharacterCarouselProps = {
   characters: Character[];
   onSelect: (index: number) => void;
+  onPreview: (index: number) => Promise<unknown> | void;
 };
 
 function buildDesktopSlides(characters: Character[]) {
@@ -27,6 +28,7 @@ function buildDesktopSlides(characters: Character[]) {
 export default function DesktopCharacterCarousel({
   characters,
   onSelect,
+  onPreview,
 }: DesktopCharacterCarouselProps) {
   const { t } = useTranslation();
   const slides = buildDesktopSlides(characters);
@@ -53,6 +55,15 @@ export default function DesktopCharacterCarousel({
               <button
                 type="button"
                 onClick={() => onSelect(item.index)}
+                onMouseEnter={() => {
+                  void onPreview(item.index);
+                }}
+                onFocus={() => {
+                  void onPreview(item.index);
+                }}
+                onTouchStart={() => {
+                  void onPreview(item.index);
+                }}
                 className="desktop-character-card"
                 aria-label={t("charactersSection.openDetailsAria", {
                   name: item.character.name,
