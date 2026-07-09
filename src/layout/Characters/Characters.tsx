@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SectionText from "../../shared/utils/SectionText";
 import CharacterCarousel from "./CharacterCarousel";
@@ -7,7 +7,10 @@ import CharacterDetails from "./CharacterDetails";
 import DesktopCharacterCarousel from "./DesktopCharacterCarousel.tsx";
 import DesktopCharacterDetails from "./DesktopCharacterDetails.tsx";
 import { getCharactersData } from "./charactersData";
+import { preloadCharacterImages } from "./imagePreload";
 import "./characters.css";
+
+const OPEN_DELAY_CAP_MS = 180;
 
 export default function Characters() {
   const { t, i18n } = useTranslation();
@@ -30,7 +33,7 @@ export default function Characters() {
     }
 
     return charactersData[activeCharacterIndex] ?? null;
-  }, [activeCharacterIndex]);
+  }, [activeCharacterIndex, charactersData]);
 
   const activeDesktopCharacter = useMemo(() => {
     if (activeDesktopCharacterIndex === null) {
@@ -38,15 +41,82 @@ export default function Characters() {
     }
 
     return charactersData[activeDesktopCharacterIndex] ?? null;
-  }, [activeDesktopCharacterIndex]);
+  }, [activeDesktopCharacterIndex, charactersData]);
 
   const isAnyCharacterOpen =
     activeCharacterIndex !== null || activeDesktopCharacterIndex !== null;
 
-  const handleSelectMobileCharacter = (index: number) => {
+  const preloadCharacterByIndex = (index: number) => {
+    const character = charactersData[index];
+
+    if (!character) {
+      return Promise.resolve();
+    }
+
+    return preloadCharacterImages(character);
+  };
+
+  const preloadCharacterNeighbors = (index: number) => {
+    const neighborIndexes = [index - 1, index, index + 1].filter(
+      (neighborIndex) =>
+        neighborIndex >= 0 && neighborIndex < charactersData.length,
+    );
+
+    for (const neighborIndex of neighborIndexes) {
+      void preloadCharacterByIndex(neighborIndex);
+    }
+  };
+
+  const handleSelectMobileCharacter = async (index: number) => {
     setMobileCarouselIndex(index);
+
+    await Promise.race([
+      preloadCharacterByIndex(index),
+      new Promise<void>((resolve) => {
+        window.setTimeout(resolve, OPEN_DELAY_CAP_MS);
+      }),
+    ]);
+
     setActiveCharacterIndex(index);
   };
+
+  const handleSelectDesktopCharacter = async (index: number) => {
+    await Promise.race([
+      preloadCharacterByIndex(index),
+      new Promise<void>((resolve) => {
+        window.setTimeout(resolve, OPEN_DELAY_CAP_MS);
+      }),
+    ]);
+
+    setActiveDesktopCharacterIndex(index);
+  };
+
+  const handleMobileActiveIndexChange = (index: number) => {
+    setMobileCarouselIndex(index);
+    preloadCharacterNeighbors(index);
+  };
+
+  useEffect(() => {
+    // Keep first interactions smooth by warming the first visible character early.
+    if (charactersData.length > 0) {
+      void preloadCharacterByIndex(0);
+    }
+  }, [charactersData]);
+
+  useEffect(() => {
+    // Staggered preloading avoids flooding network while still warming remaining assets.
+    const timeoutIds = charactersData.map((_, index) =>
+      window.setTimeout(() => {
+        void preloadCharacterByIndex(index);
+      }, index * 120),
+    );
+
+    return () => {
+      timeoutIds.forEach((timeoutId) => {
+        window.clearTimeout(timeoutId);
+      });
+    };
+  }, [charactersData]);
 
   const handleCloseMobileCharacterDetails = () => {
     setActiveCharacterIndex(null);
@@ -98,8 +168,9 @@ export default function Characters() {
                 <CharacterCarousel
                   characters={charactersData}
                   initialIndex={mobileCarouselIndex}
-                  onActiveIndexChange={setMobileCarouselIndex}
+                  onActiveIndexChange={handleMobileActiveIndexChange}
                   onSelect={handleSelectMobileCharacter}
+                  onPreview={preloadCharacterByIndex}
                 />
               </motion.div>
             )}
@@ -133,7 +204,8 @@ export default function Characters() {
               >
                 <DesktopCharacterCarousel
                   characters={charactersData}
-                  onSelect={setActiveDesktopCharacterIndex}
+                  onSelect={handleSelectDesktopCharacter}
+                  onPreview={preloadCharacterByIndex}
                 />
               </motion.div>
             )}
